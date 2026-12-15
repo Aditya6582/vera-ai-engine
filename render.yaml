@@ -2,10 +2,9 @@ services:
   - type: web
     name: vera-ai-engine
     runtime: docker
-    plan: starter
+    plan: free
     region: singapore
     healthCheckPath: /v1/healthz
-    numInstances: 1
     envVars:
       - key: PORT
         value: "8080"
