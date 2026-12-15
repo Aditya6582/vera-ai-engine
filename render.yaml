@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: vera-ai-engine
+    runtime: docker
+    plan: starter
+    region: singapore
+    healthCheckPath: /v1/healthz
+    numInstances: 1
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: VERA_TEAM_NAME
+        value: "AdityaSharma_Vera"
+      - key: VERA_TEAM_MEMBERS
+        value: "Aditya Sharma"
+      - key: VERA_CONTACT_EMAIL
+        value: "aditya.sharma_ug23@nsut.ac.in"
+      - key: VERA_VERSION
+        value: "1.0.0"
+      - key: VERA_SUBMITTED_AT
+        value: "2026-04-26T08:00:00Z"
+      # Zero-touch deterministic mode out of the box; optionally set GEMINI_API_KEY /
+      # OPENAI_API_KEY / ANTHROPIC_API_KEY and change VERA_LLM_PROVIDER in the Render dashboard.
+      - key: VERA_LLM_PROVIDER
+        value: "deterministic"
+      - key: VERA_TICK_DEADLINE_S
+        value: "11.0"
+      - key: VERA_REPLY_DEADLINE_S
+        value: "11.0"
+      - key: VERA_LLM_TIMEOUT_S
+        value: "7.5"
+      - key: VERA_LLM_CONCURRENCY
+        value: "6"
