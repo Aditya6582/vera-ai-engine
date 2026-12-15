@@ -1,0 +1,23 @@
+name: Keep Render Service Warm
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}
+
+permissions: {}
+
+concurrency:
+  group: keep-warm
+  cancel-in-progress: false
+
+jobs:
+  ping-healthz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Ping /v1/healthz (read-only)
+        run: |
+          response=$(curl --fail --silent --show-error --max-time 65 --retry 2 --retry-delay 5 \
+            https://vera-ai-engine-uaf7.onrender.com/v1/healthz)
+          echo "Healthz response: ${response}"
