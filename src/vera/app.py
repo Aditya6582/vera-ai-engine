@@ -96,6 +96,25 @@ def create_app(
         )
 
     # -------------------------------------------------------------------------
+    # GET / — Service discovery & quick status landing endpoint
+    # -------------------------------------------------------------------------
+    @application.get("/")
+    async def root() -> dict[str, Any]:
+        return {
+            "service": "Vera AI Message Engine",
+            "status": "ok",
+            "team_name": cfg.team_name,
+            "version": cfg.version,
+            "endpoints": [
+                "/v1/healthz",
+                "/v1/metadata",
+                "/v1/context",
+                "/v1/tick",
+                "/v1/reply",
+            ],
+        }
+
+    # -------------------------------------------------------------------------
     # GET /v1/healthz — Lock-free liveness & loaded context counts
     # -------------------------------------------------------------------------
     @application.get("/v1/healthz")
